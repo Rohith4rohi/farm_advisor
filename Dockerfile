@@ -11,3 +11,5 @@ COPY . .
 EXPOSE 10000
 
 CMD ["python", "app.py"]
+
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} app:app"]
