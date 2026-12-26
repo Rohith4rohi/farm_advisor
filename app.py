@@ -313,5 +313,5 @@ def expenses():
 @app.errorhandler(404)
 def not_found(_): return render_template('error.html',code=404,message='The page or record could not be found.'),404
 
-if __name__=='__main__':
-    app.run(debug=False)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=False)
