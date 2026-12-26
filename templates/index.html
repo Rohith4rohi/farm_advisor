@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1 class="h3">Which crop should you grow?</h1>
+<form method="post" class="panel row g-3 mx-0">
+{% macro pick(name,label,items) %}<label class="col-md-3">{{label}}<select name="{{name}}" class="form-select">
+{% for v,t in items %}<option value="{{v}}" {% if f.get(name)==v %}selected{% endif %}>{{t}}</option>{% endfor %}</select></label>{% endmacro %}
+{{ pick("district","District",districts) }}{{ pick("season","Season",seasons|zip_self) }}
+{{ pick("soil","Soil type",soils|zip_self) }}{{ pick("water","Water availability",waters|zip_self) }}
+<div class="col-12"><button class="btn btn-farm">Recommend crops</button></div></form>
+{% if results is not none %}{% for crop,score,notes in results %}
+<div class="panel"><h2 class="h5">{{loop.index}}. {{crop}} <small class="text-muted">match {{score}}%</small></h2>
+<div class="bar" style="width:{{score}}%"></div><p class="my-2">{{notes|join(". ")}}.</p>
+<a href="/calendar?crop={{crop|urlencode}}">See crop calendar</a></div>
+{% else %}<p>No crop records for this district and season. Try another season.</p>{% endfor %}
+<p class="small">Match compares these options with each other; it is not a chance of success. Confirm with your Raitha Samparka Kendra.</p>{% endif %}{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ cname(crop) }}{% endblock %}
+{% block body %}
+<div class="container page narrow">
+  <div class="page-actions"><a href="{{ url_for('dashboard') }}" class="back-link">&larr; {{tr('back')}}</a><a href="{{ url_for('guidance') }}" class="small">{{ t('gd_title') }}</a></div>
+  <div class="crop-detail-heading"><img class="crop-detail-image" src="{{crop_image(crop)}}" alt="{{crop.name}} crop illustration"><div><h1 class="h2 mt-2">{{ cname(crop) }} <span class="kn">{{ cname2(crop) }}</span></h1><p class="text-muted mb-0">{{typename(crop.type)}}</p></div></div>
+  <div class="facts">
+    <div><span>{{ t('qf_type') }}</span>{{ typename(crop.type) }}</div>
+    <div><span>{{ t('qf_duration') }}</span>{{ duration(crop) }}</div>
+    <div><span>{{ t('qf_spacing') }}</span>{{ crop_sp }}</div>
+    <div><span>{{ t('qf_seed') }}</span>{{ crop_sd }}</div>
+  </div>
+  <a class="btn btn-turmeric my-3" href="{{ url_for('calendar_detail', name=crop.name, season=season) }}">{{ t('btn_calendar') }}</a>
+  {% for key, paras in sections %}
+  <section class="guide-block"><h2>{{ t(key) }}</h2>{% for p in paras %}<p>{{ p }}</p>{% endfor %}</section>
+  {% endfor %}
+</div>
+{% endblock %}
